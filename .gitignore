@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+demo_input.png
+demo_output.png
+*_output.png
+segmented.png
