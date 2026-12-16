@@ -94,7 +94,7 @@ def segment(img, k, min_fraction=MIN_REGION_FRACTION):
         sa = uf.size[ra]
         sb = uf.size[rb]
 
-        if sa < min_size and sb < min_size:
+        if sa < min_size or sb < min_size:
             small = True
         else:
             small = False
