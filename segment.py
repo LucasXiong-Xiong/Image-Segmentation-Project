@@ -154,3 +154,65 @@ def render(img, uf):
 
     return output, len(sums)
 
+def make_demo_image(path):
+    random.seed(1)
+
+    img = Image.new("RGB", (120, 120))
+    draw = ImageDraw.Draw(img)
+
+    draw.rectangle((0, 0, 59, 59), fill=(220, 70, 60))
+    draw.rectangle((60, 0, 119, 59), fill=(60, 170, 80))
+    draw.rectangle((0, 60, 59, 119), fill=(60, 90, 210))
+    draw.rectangle((60, 60, 119, 119), fill=(230, 190, 60))
+
+    draw.ellipse((40, 40, 80, 80), fill=(245, 245, 245))
+
+    px = img.load()
+
+    for _ in range(500):
+        x = random.randrange(120)
+        y = random.randrange(120)
+        px[x, y] = (
+            random.randrange(256),
+            random.randrange(256),
+            random.randrange(256)
+        )
+
+    img.save(path)
+
+
+def main():
+    if len(sys.argv) >= 2:
+        in_path = sys.argv[1]
+
+        try:
+            k = int(sys.argv[2]) if len(sys.argv) >= 3 else 6
+        except ValueError:
+            print("Error: K must be a positive integer.")
+            return
+
+        out_path = sys.argv[3] if len(sys.argv) >= 4 else "segmented.png"
+
+    else:
+        in_path, k, out_path = "demo_input.png", 5, "demo_output.png"
+        make_demo_image(in_path)
+
+    if k < 1:
+        print("Error: K must be a positive integer.")
+        return
+
+    img = load_image(in_path)
+    uf = segment(img, k)
+    out, count = render(img, uf)
+
+    out.save(out_path)
+
+    print(f"Image size: {img.size[0]}x{img.size[1]} "
+          f"({img.size[0] * img.size[1]} pixels)")
+    print(f"Requested K = {k}, final regions = {count}")
+    print(f"Saved {out_path}")
+
+
+if __name__ == "__main__":
+    main()
+
