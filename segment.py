@@ -110,3 +110,47 @@ def segment(img, k, min_fraction=MIN_REGION_FRACTION):
             )
 
     return uf
+
+
+def render(img, uf):
+    w, h = img.size
+    px = img.load()
+
+    sums = {}
+    counts = {}
+
+    for r in range(h):
+        for c in range(w):
+            node = r * w + c
+            root = uf.find(node)
+
+            if root not in sums:
+                sums[root] = [0, 0, 0]
+                counts[root] = 0
+
+            color = px[c, r]
+
+            for i in range(3):
+                sums[root][i] += color[i]
+
+            counts[root] += 1
+
+    averages = {}
+
+    for root in sums:
+        averages[root] = tuple(
+            round(value / counts[root])
+            for value in sums[root]
+        )
+
+    output = Image.new("RGB", (w, h))
+    out_px = output.load()
+
+    for r in range(h):
+        for c in range(w):
+            node = r * w + c
+            root = uf.find(node)
+            out_px[c, r] = averages[root]
+
+    return output, len(sums)
+
