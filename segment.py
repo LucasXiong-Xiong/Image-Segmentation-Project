@@ -69,3 +69,44 @@ class UnionFind:
         self.size[ra] += self.size[rb]
 
         return True
+
+
+def segment(img, k, min_fraction=MIN_REGION_FRACTION):
+    w, h = img.size
+    n = w * h
+
+    min_size = max(2, int(n * min_fraction))
+
+    edges = build_edges(img)
+    edges.sort(key=lambda edge: edge[0])
+
+    uf = UnionFind(n)
+
+    big = 0
+
+    for _, a, b in edges:
+        ra = uf.find(a)
+        rb = uf.find(b)
+
+        if ra == rb:
+            continue
+
+        sa = uf.size[ra]
+        sb = uf.size[rb]
+
+        if sa < min_size and sb < min_size:
+            small = True
+        else:
+            small = False
+
+        if not small and big <= k:
+            continue
+
+        if uf.union(ra, rb):
+            big += (
+                    (sa + sb >= min_size)
+                    - (sa >= min_size)
+                    - (sb >= min_size)
+            )
+
+    return uf
