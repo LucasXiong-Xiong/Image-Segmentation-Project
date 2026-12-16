@@ -125,3 +125,6 @@ One of the most important parts was understanding how to represent an image as a
 The biggest challenge was getting the region-merging logic to behave correctly. The first test showed that the algorithm was producing far more regions than requested, which helped me identify and correct the condition for merging smaller components.
 
 Overall, I gained more experience with Kruskal's algorithm, Union-Find, Python image processing, debugging, testing, and Git version control. I also learned the importance of testing an implementation with different inputs rather than relying on only one successful example.
+
+
+Github link for Commit History: https://github.com/LucasXiong-Xiong/Image-Segmentation-Project
